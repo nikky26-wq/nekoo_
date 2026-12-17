@@ -1,0 +1,79 @@
+{
+  "users": {
+    "nikky@gmail.com": {
+      "name": "Nikky",
+      "email": "nikky@gmail.com",
+      "avatar": {
+        "base": "girl",
+        "outfit": "boy-jacket",
+        "hair": "wavy",
+        "accessory": "headphones",
+        "singerTheme": "arijit",
+        "bgColor": "#FFD7E2"
+      },
+      "score": 0
+    }
+  },
+  "messages": {
+    "arijit": [
+      {
+        "id": 1,
+        "user": "Ananya",
+        "avatarStyle": "girl-jacket",
+        "text": "Late night Arijit + rain = unbeatable.",
+        "likes": 13
+      },
+      {
+        "id": 1797487462661,
+        "user": "Guest",
+        "avatarStyle": "boy-jacket",
+        "text": "Yup!!",
+        "likes": 1
+      }
+    ],
+    "dhvani": [
+      {
+        "id": 1,
+        "user": "Rohan",
+        "avatarStyle": "boy-pop",
+        "text": "Vaaste has such a clean pop hook.",
+        "likes": 8
+      }
+    ],
+    "rahman": [
+      {
+        "id": 1,
+        "user": "Meera",
+        "avatarStyle": "girl-classical",
+        "text": "Kun Faya Kun always resets my mood.",
+        "likes": 15
+      }
+    ],
+    "shreya": [
+      {
+        "id": 1,
+        "user": "Kabir",
+        "avatarStyle": "boy-jacket",
+        "text": "Shreya Ghoshal’s vocal control is unreal.",
+        "likes": 10
+      }
+    ]
+  },
+  "leaderboard": [
+    {
+      "name": "Ananya",
+      "score": 120,
+      "tribe": "Arijit Singh"
+    },
+    {
+      "name": "Guest",
+      "score": 120,
+      "tribe": "Shreya Ghoshal"
+    },
+    {
+      "name": "Kabir",
+      "score": 95,
+      "tribe": "Shreya Ghoshal"
+    }
+  ]
+}

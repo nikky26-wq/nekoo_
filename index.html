@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muoo Music by nekoo_</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255, 215, 226, 0.72), transparent 42%),
+        radial-gradient(circle at 88% 10%, rgba(229, 219, 255, 0.78), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(216, 243, 220, 0.62), transparent 50%),
+        #FDF8F5;
+      color: #2D242E;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    body.dark-mode {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(122, 81, 149, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 12%, rgba(224, 122, 159, 0.2), transparent 45%),
+        #120F17;
+      color: #F6F1FA;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 32px rgba(65, 42, 74, 0.07);
+    }
+
+    body.dark-mode .glass {
+      background: rgba(31, 25, 41, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-strong {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 16px 40px rgba(65, 42, 74, 0.09);
+    }
+
+    body.dark-mode .glass-strong {
+      background: rgba(38, 30, 50, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    body.dark-mode select,
+    body.dark-mode input {
+      background-color: #2A2138 !important;
+      color: #F6F1FA !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+    }
+
+    body.dark-mode .muted-text {
+      color: #B6ACC4 !important;
+    }
+
+    body.dark-mode .surface-card {
+      background-color: rgba(46, 36, 61, 0.85) !important;
+      border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    .nav-active {
+      background: #2D242E;
+      color: #FDF8F5;
+    }
+
+    body.dark-mode .nav-active {
+      background: #F6F1FA;
+      color: #16121D;
+    }
+
+    .soft-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .soft-scroll::-webkit-scrollbar-thumb { background: rgba(130, 115, 145, 0.35); border-radius: 999px; }
+  </style>
+</head>
+<body class="p-3 sm:p-6 pb-28">
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-5 right-5 z-50 hidden glass-strong px-5 py-3 rounded-full text-sm font-medium shadow-xl"></div>
+
+  <!-- Instagram QR Modal when clicking Logo -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-strong rounded-[2rem] max-w-sm w-full p-6 text-center space-y-4 relative">
+      <button onclick="closeQrModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/10 flex items-center justify-center text-sm font-bold">✕</button>
+      <span class="inline-block px-3 py-1 rounded-full bg-[#FFD7E2] text-[#2D242E] text-xs font-semibold">Creator QR</span>
+      <h3 class="font-serif text-2xl font-semibold">Muoo by nekoo_</h3>
+      <p class="text-xs muted-text text-[#6D6170]">Scan with your phone camera to open <strong>@nekoo_200</strong> on Instagram</p>
+      <div id="qrcode-box" class="flex justify-center py-2 bg-white rounded-2xl p-4 w-fit mx-auto shadow-inner"></div>
+      <a href="https://www.instagram.com/nekoo_200/" target="_blank" rel="noopener noreferrer"
+        class="inline-block w-full py-2.5 rounded-full bg-[#2D242E] text-[#FDF8F5] text-xs font-semibold">
+        Open @nekoo_200 on Instagram ↗
+      </a>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="max-w-7xl mx-auto glass-strong rounded-3xl sm:rounded-full px-4 sm:px-6 py-3 flex flex-col md:flex-row items-center justify-between gap-3 mb-6">
+    <button onclick="openQrModal()" title="Click for @nekoo_200 Instagram QR" class="flex items-center gap-3 text-left group">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FFD7E2] via-[#E5DBFF] to-[#FFE5D9] flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+          <path d="M7 22V14C7 10.6863 9.68629 8 13 8C14.85 8 16 9.3 16 11C16 9.3 17.15 8 19 8C22.3137 8 25 10.6863 25 14V22" stroke="#2D242E" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="11.5" cy="22.5" r="2.2" fill="#2D242E"/>
+          <circle cx="20.5" cy="22.5" r="2.2" fill="#2D242E"/>
+          <path d="M14.2 15.5C14.8 16.3 17.2 16.3 17.8 15.5" stroke="#2D242E" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <span class="font-serif text-xl sm:text-2xl font-semibold">Muoo</span>
+        <span class="block text-[11px] muted-text text-[#6D6170]">by nekoo_ • Tap for QR</span>
+      </div>
+    </button>
+
+    <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-center">
+      <button data-tab="home" onclick="switchTab('home')" class="nav-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition">Home & Artists</button>
+      <button data-tab="community" onclick="switchTab('community')" class="nav-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition">Community</button>
+      <button data-tab="avatar" onclick="switchTab('avatar')" class="nav-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition">Avatar Studio</button>
+      <button data-tab="games" onclick="switchTab('games')" class="nav-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition">3D & Lyric Games</button>
+      <button data-tab="login" onclick="switchTab('login')" class="nav-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition" id="nav-login-btn">Login & Settings</button>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto space-y-8">
+
+    <!-- TAB 1: ORGANIZED HOME + ARTISTS + SINGER ROOMS -->
+    <section id="tab-home" class="space-y-8">
+      <!-- Welcome Hero -->
+      <div class="glass-strong rounded-[2rem] p-6 sm:p-10 grid lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-3">
+          <span class="inline-block px-4 py-1 rounded-full bg-[#FFE5D9] text-[#2D242E] text-xs font-semibold">Welcome to Muoo</span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-semibold leading-tight">
+            Welcome to <span class="italic text-[#9B5DE5]">Muoo Music</span> by <span class="underline decoration-[#FF8FA3]">nekoo_</span>
+          </h1>
+          <p class="text-sm sm:text-base muted-text text-[#6D6170] max-w-2xl leading-relaxed">
+            A cozy space for Indian music lovers to listen to singer vibes, chat in communities, customise full-body avatars, and play 3D tempo & lyric games.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchTab('avatar')" class="px-5 py-2.5 rounded-full bg-[#2D242E] text-[#FDF8F5] text-xs sm:text-sm font-semibold">Customise Avatar</button>
+            <button onclick="switchTab('games')" class="px-5 py-2.5 rounded-full glass text-xs sm:text-sm font-semibold">Play 3D & Lyric Games</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 glass rounded-3xl p-5 space-y-2">
+          <p class="text-xs uppercase tracking-wider muted-text text-[#6D6170] font-semibold">Active Room Track</p>
+          <p id="hero-song" class="font-serif text-xl font-semibold">Tum Hi Ho (Soft Acoustic)</p>
+          <p id="hero-singer" class="text-sm muted-text text-[#6D6170]">Arijit Singh</p>
+          <button onclick="toggleMusic()" id="hero-play-btn" class="mt-2 w-full py-2.5 rounded-full bg-[#2D242E] text-[#FDF8F5] text-xs sm:text-sm font-semibold">
+            Play Song Preview ▶
+          </button>
+        </div>
+      </div>
+
+      <!-- Dedicated Music Artists Spotlight Section -->
+      <div class="glass rounded-[2rem] p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#9B5DE5]">Music Artists</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold">Spotlight Indian Artists</h2>
+          </div>
+          <p class="text-xs sm:text-sm muted-text text-[#6D6170]">Tap any artist to play their vibe or join their tribe</p>
+        </div>
+        <div id="spotlight-artists" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- All Indian Singers & Songs Grid -->
+      <div class="space-y-4">
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold px-1">All Singer Listening Rooms</h2>
+        <div id="singers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: COMMUNITY CHAT -->
+    <section id="tab-community" class="hidden">
+      <div class="glass-strong rounded-[2rem] p-5 sm:p-8 flex flex-col h-[580px] sm:h-[620px]">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-black/10">
+          <div>
+            <h2 id="chat-room-title" class="font-serif text-2xl sm:text-3xl font-semibold">Arijit Singh Community</h2>
+            <p class="text-xs sm:text-sm muted-text text-[#6D6170]">Connect with fans & share your favourite tracks</p>
+          </div>
+          <select id="chat-artist-select" onchange="switchChatArtist(this.value)" class="px-4 py-2.5 rounded-full bg-white text-sm font-medium border border-black/15"></select>
+        </div>
+
+        <div id="chat-list" class="flex-1 overflow-y-auto soft-scroll py-4 space-y-3"></div>
+
+        <form onsubmit="postChat(event)" class="pt-3 border-t border-black/10 flex gap-2 sm:gap-3">
+          <input id="chat-msg-input" type="text" required placeholder="Write a message in this community..."
+            class="flex-1 px-4 sm:px-5 py-3 rounded-full bg-white text-sm border border-black/15 focus:outline-none" />
+          <button type="submit" class="px-5 sm:px-6 py-3 rounded-full bg-[#2D242E] text-[#FDF8F5] text-sm font-semibold shrink-0">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: FULL-BODY AVATAR STUDIO -->
+    <section id="tab-avatar" class="hidden">
+      <div class="glass-strong rounded-[2rem] p-5 sm:p-8 grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Full-Body Avatar Card -->
+        <div class="lg:col-span-5 flex flex-col items-center text-center space-y-3">
+          <div id="fullbody-card" class="w-full max-w-[300px] rounded-[2rem] bg-[#FFD7E2] border-4 border-white shadow-xl p-5 flex flex-col items-center justify-between min-h-[430px] text-[#2D242E]">
+            <div class="w-full flex justify-between items-center text-[11px] font-semibold gap-2">
+              <span id="fb-sticker-badge" class="px-2.5 py-1 rounded-full bg-white/90 truncate">⭐ Star Sticker</span>
+              <span id="fb-makeup-badge" class="px-2.5 py-1 rounded-full bg-white/90 truncate">✨ Rosy Glow</span>
+            </div>
+
+            <svg id="avatar-svg" width="160" height="255" viewBox="0 0 160 255" fill="none" class="my-1">
+              <!-- Long Hair Back -->
+              <path id="svg-hair-back" d="M44 54C44 25 116 25 116 54L124 128H36L44 54Z" fill="#3B2820" opacity="0.4"/>
+              <!-- Neck -->
+              <rect id="svg-neck" x="72" y="76" width="16" height="16" rx="6" fill="#E0A982"/>
+              <!-- Head -->
+              <ellipse id="svg-skin" cx="80" cy="54" rx="25" ry="27" fill="#E0A982"/>
+              <!-- Eyebrows -->
+              <path d="M62 46Q67 43 72 46" stroke="#2D242E" stroke-width="2" stroke-linecap="round"/>
+              <path d="M88 46Q93 43 98 46" stroke="#2D242E" stroke-width="2" stroke-linecap="round"/>
+              <!-- Eyes -->
+              <circle cx="67" cy="53" r="3" fill="#2D242E"/>
+              <circle cx="93" cy="53" r="3" fill="#2D242E"/>
+              <circle cx="68" cy="52" r="1" fill="#FFFFFF"/>
+              <circle cx="94" cy="52" r="1" fill="#FFFFFF"/>
+              <!-- Makeup Blush -->
+              <ellipse id="svg-blush-l" cx="59" cy="61" rx="6" ry="3.2" fill="#FF758F" opacity="0.6"/>
+              <ellipse id="svg-blush-r" cx="101" cy="61" rx="6" ry="3.2" fill="#FF758F" opacity="0.6"/>
+              <!-- Lip / Smile -->
+              <path id="svg-lip" d="M72 67Q80 74 88 67" stroke="#C9184A" stroke-width="2.6" stroke-linecap="round"/>
+              <!-- Face Sticker -->
+              <g id="svg-sticker-group">
+                <circle id="svg-sticker-dot" cx="96" cy="61" r="4.5" fill="#FFD166" stroke="#2D242E" stroke-width="1"/>
+              </g>
+              <!-- Hair Top / Bangs -->
+              <path id="svg-hair-top" d="M53 47C55 22 105 22 107 47C94 38 66 38 53 47Z" fill="#3B2820"/>
+
+              <!-- Torso / Dress -->
+              <path id="svg-outfit-body" d="M48 92L112 92L120 162L40 162L48 92Z" fill="#3D5A80"/>
+              <!-- Arms -->
+              <path id="svg-arm-l" d="M48 96L25 148" stroke="#E0A982" stroke-width="11" stroke-linecap="round"/>
+              <path id="svg-arm-r" d="M112 96L135 148" stroke="#E0A982" stroke-width="11" stroke-linecap="round"/>
+
+              <!-- Legs -->
+              <rect id="svg-leg-l" x="55" y="162" width="17" height="72" rx="8" fill="#1D3557"/>
+              <rect id="svg-leg-r" x="88" y="162" width="17" height="72" rx="8" fill="#1D3557"/>
+              <!-- Footwear -->
+              <ellipse cx="63.5" cy="237" rx="13" ry="6.5" fill="#2D242E"/>
+              <ellipse cx="96.5" cy="237" rx="13" ry="6.5" fill="#2D242E"/>
+            </svg>
+
+            <div class="w-full space-y-0.5">
+              <p id="fb-outfit-label" class="text-sm font-bold">Cool Boy Jacket & Jeans</p>
+              <p id="fb-hair-label" class="text-xs opacity-80">Espresso Brown Hair • Warm Tan Tone</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customiser Controls -->
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-4xl font-semibold">Full-Body Avatar Customiser</h2>
+            <p class="text-xs sm:text-sm muted-text text-[#6D6170] mt-1">
+              Choose any face tone, hair colour, dress style (including girl/boy mix styles, one-piece, cozy, Indian traditional, or foreigner wear), make-up, and face sticker.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider muted-text text-[#6D6170] mb-1.5">Base Persona</label>
+              <select id="av-base" onchange="renderAvatar()" class="w-full px-4 py-2.5 rounded-2xl bg-white text-sm border border-black/15">
+                <option value="girl">Girl Avatar</option>
+                <option value="boy">Boy Avatar</option>
+                <option value="artist">Artist Avatar</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider muted-text text-[#6D6170] mb-1.5">Face / Skin Tone</label>
+              <select id="av-tone" onchange="renderAvatar()" class="w-full px-4 py-2.5 rounded-2xl bg-white text-sm border border-black/15">
+                <option value="porcelain">Porcelain Fair</option>
+                <option value="warm-ivory">Warm Ivory</option>
+                <option value="warm-tan">Warm Tan (Indian)</option>
+                <option value="honey-bronze">Honey Bronze</option>
+                <option value="caramel">Rich Caramel</option>
+                <option value="deep-ebony">Deep Espresso Tone</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider muted-text text-[#6D6170] mb-1.5">Hair Colour</label>
+              <select id="av-hair" onchange="renderAvatar()" class="w-full px-4 py-2.5 rounded-2xl bg-white text-sm border border-black/15">
+                <option value="espresso">Espresso Brown</option>
+                <option value="jet-black">Jet Black</option>
+                <option value="pastel-pink">Pastel Rose Pink</option>
+                <option value="lavender-mist">Lavender Mist</option>
+                <option value="copper-auburn">Copper Auburn</option>
+                <option value="golden-blonde">Golden Blonde</option>
+                <option value="mint-teal">Mint Teal</option>
+                <option value="cherry-red">Cherry Wine</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider muted-text text-[#6D6170] mb-1.5">Dress & Outfit</label>
+              <select id="av-outfit" onchange="renderAvatar()" class="w-full px-4 py-2.5 rounded-2xl bg-white text-sm border border-black/15">
+                <option value="boy-jacket">Cool Boy Jacket & Denim</option>
+                <option value="one-piece">Flared One-Piece Dress</option>
+                <option value="cozy">Cozy Oversized Knit</option>
+                <option value="traditional">Indian Traditional Kurta/Lehenga</option>
+                <option value="foreigner">Foreigner Chic Trench & Boots</option>
+                <option value="street-hoodie">Oversized Street Hoodie</option>
+                <option value="boho-wrap">Boho Wrap & Scarf</option>
+                <option value="stage-glam">Concert Stage Glam</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider muted-text text-[#6D6170] mb-1.5">Make-up</label>
+              <select id="av-makeup" onchange="renderAvatar()" class="w-full px-4 py-2.5 rounded-2xl bg-white text-sm border border-black/15">
+                <option value="rosy-glow">Rosy Cheek Glow</option>
+                <option value="berry-lip">Berry Lip & Liner</option>
+                <option value="golden-shine">Golden Shimmer</option>
+                <option value="soft-plum">Soft Plum Tint</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider muted-text text-[#6D6170] mb-1.5">Face Sticker</label>
+              <select id="av-sticker" onchange="renderAvatar()" class="w-full px-4 py-2.5 rounded-2xl bg-white text-sm border border-black/15">
+                <option value="star">⭐ Star Sticker</option>
+                <option value="heart">💖 Heart Sticker</option>
+                <option value="note">🎵 Music Note Sticker</option>
+                <option value="sparkle">✨ Sparkle Sticker</option>
+                <option value="none">No Sticker</option>
+              </select>
+            </div>
+          </div>
+
+          <button onclick="saveAvatar()" class="px-7 py-3 rounded-full bg-[#2D242E] text-[#FDF8F5] text-sm font-semibold shadow-md hover:opacity-95">
+            Save Avatar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 3D SLIDE TEMPO GAME + ARTIST/LYRIC GAME -->
+    <section id="tab-games" class="hidden space-y-8">
+      <!-- Game 1: 3D Slide & Dynamic Music Tempo -->
+      <div class="glass-strong rounded-[2rem] p-5 sm:p-8 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#9B5DE5]">3D Animated Game</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold">Slide Speed & Dynamic Music Beat</h2>
+            <p class="text-xs sm:text-sm muted-text text-[#6D6170]">Switch slide speed between Slow, Normal, and Fast—the background melody speeds up when slides rush and slows down when calm!</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button onclick="setSlideSpeed('slow')" id="spd-slow" class="px-4 py-2 rounded-full text-xs font-semibold glass">🐢 Slow</button>
+            <button onclick="setSlideSpeed('normal')" id="spd-normal" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#2D242E] text-[#FDF8F5]">▶ Normal</button>
+            <button onclick="setSlideSpeed('fast')" id="spd-fast" class="px-4 py-2 rounded-full text-xs font-semibold glass">⚡ Fast</button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-8 relative rounded-3xl overflow-hidden border-2 border-white/40 bg-[#1B1326] h-[300px] sm:h-[340px]">
+            <canvas id="three-canvas" class="w-full h-full block"></canvas>
+            <div class="absolute top-3 left-3 flex flex-wrap gap-2">
+              <span id="tempo-badge" class="px-3 py-1 rounded-full bg-white/90 text-[#2D242E] text-xs font-semibold">Beat: 1.0x Normal</span>
+              <span id="runner-pts" class="px-3 py-1 rounded-full bg-[#FFE5D9] text-[#2D242E] text-xs font-semibold">Slides Cleared: 0</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 glass rounded-3xl p-5 space-y-4">
+            <h3 class="font-serif text-xl font-semibold">Controls</h3>
+            <p class="text-xs muted-text text-[#6D6170]">Use buttons or keyboard arrow keys (← / → / ↑) to move and jump your 3D avatar.</p>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="move3D(-1.7)" class="py-3 rounded-2xl glass font-semibold text-xs sm:text-sm">← Left</button>
+              <button onclick="jump3D()" class="py-3 rounded-2xl bg-[#E5DBFF] text-[#2D242E] font-semibold text-xs sm:text-sm">↑ Jump</button>
+              <button onclick="move3D(1.7)" class="py-3 rounded-2xl glass font-semibold text-xs sm:text-sm">Right →</button>
+            </div>
+            <button onclick="toggle3DAudio()" id="btn-3d-audio" class="w-full py-2.5 rounded-full bg-[#2D242E] text-[#FDF8F5] text-xs font-semibold">
+              Start Dynamic Music ♪
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game 2: Guess Random Artist by Lyrics or Background Music -->
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 glass-strong rounded-[2rem] p-5 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#9B5DE5]">Lyrics & Sound Clue Game</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-semibold">Guess the Indian Artist</h2>
+            </div>
+            <span class="px-4 py-1.5 rounded-full bg-[#D8F3DC] text-[#2D242E] text-xs sm:text-sm font-bold">Score: <span id="lyric-score">0</span></span>
+          </div>
+
+          <div class="glass rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span id="clue-type-tag" class="px-3 py-1 rounded-full bg-[#FFD7E2] text-[#2D242E] text-xs font-semibold">Lyric Clue</span>
+              <button onclick="playClueTone()" class="px-3.5 py-1.5 rounded-full glass text-xs font-semibold">🔊 Play Background Note</button>
+            </div>
+            <p id="lyric-clue-text" class="font-serif text-lg sm:text-xl leading-relaxed"></p>
+            <div id="lyric-choices" class="grid sm:grid-cols-2 gap-2.5"></div>
+            <p id="lyric-result" class="text-sm font-semibold min-h-[22px]"></p>
+            <button onclick="randomLyricQuestion()" class="w-full py-2.5 rounded-xl glass text-xs font-semibold">
+              Random Next Clue →
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 glass-strong rounded-[2rem] p-5 sm:p-8 space-y-4">
+          <h3 class="font-serif text-2xl font-semibold">Leaderboard</h3>
+          <div id="game-board" class="space-y-2 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LOGIN & SETTINGS (LIGHT / DARK MODE) -->
+    <section id="tab-login" class="hidden">
+      <div class="max-w-xl mx-auto glass-strong rounded-[2rem] p-6 sm:p-8 space-y-6">
+        <div class="text-center space-y-1">
+          <h2 class="font-serif text-3xl font-semibold">Login & Settings</h2>
+          <p class="text-xs sm:text-sm muted-text text-[#6D6170]">Sign in to Muoo and choose Light or Dark mode</p>
+        </div>
+
+        <!-- Theme Mode Selector inside Settings -->
+        <div class="glass rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-bold">Appearance Mode</p>
+            <p class="text-xs muted-text text-[#6D6170]">Switch between soft pastel Light mode and night Dark mode</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="setThemeMode('light')" id="btn-light" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-[#2D242E] text-[#FDF8F5]">☀ Light</button>
+            <button type="button" onclick="setThemeMode('dark')" id="btn-dark" class="px-3.5 py-2 rounded-full text-xs font-semibold glass">🌙 Dark</button>
+          </div>
+        </div>
+
+        <form onsubmit="submitLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider muted-text text-[#6D6170] mb-1.5">Your Name</label>
+            <input id="login-name-input" type="text" placeholder="e.g., Aarushi" class="w-full px-4 py-3 rounded-2xl bg-white text-sm border border-black/15" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider muted-text text-[#6D6170] mb-1.5">Email</label>
+            <input id="login-email-input" type="email" required placeholder="aarushi@muoo.in" class="w-full px-4 py-3 rounded-2xl bg-white text-sm border border-black/15" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-full bg-[#2D242E] text-[#FDF8F5] text-sm font-semibold">Save Login & Settings</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Persistent Mini Player -->
+  <div class="fixed bottom-3 left-3 right-3 z-40">
+    <div class="max-w-5xl mx-auto glass-strong rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p id="bar-song" class="text-xs sm:text-sm font-bold truncate">Tum Hi Ho (Soft Acoustic)</p>
+        <p id="bar-singer" class="text-[11px] muted-text text-[#6D6170] truncate">Arijit Singh • Soulful & Romantic</p>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="prevSingerSong()" class="px-3 py-1.5 rounded-full glass text-xs font-semibold">Prev</button>
+        <button onclick="toggleMusic()" id="bar-play-btn" class="px-4 py-1.5 rounded-full bg-[#2D242E] text-[#FDF8F5] text-xs font-semibold">Play ▶</button>
+        <button onclick="nextSingerSong()" class="px-3 py-1.5 rounded-full glass text-xs font-semibold">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SINGERS = [
+      { id: 'arijit', name: 'Arijit Singh', tag: 'Soulful & Romantic', song: 'Tum Hi Ho (Soft Acoustic)', freq: 261.63, bg: 'from-[#FFE5D9] to-[#FFD7E2]' },
+      { id: 'shreya', name: 'Shreya Ghoshal', tag: 'Classical & Melodic', song: 'Teri Meri (Velvet Mix)', freq: 293.66, bg: 'from-[#FFD7E2] to-[#E5DBFF]' },
+      { id: 'rahman', name: 'A.R. Rahman', tag: 'Sufi & Orchestral', song: 'Kun Faya Kun (Ambient)', freq: 220.00, bg: 'from-[#E5DBFF] to-[#D8F3DC]' },
+      { id: 'dhvani', name: 'Dhvani Bhanushali', tag: 'Breezy Indian Pop', song: 'Vaaste (Sunset Pop)', freq: 329.63, bg: 'from-[#FFF1C1] to-[#FFD7E2]' },
+      { id: 'diljit', name: 'Diljit Dosanjh', tag: 'Punjabi & Groove', song: 'Lover (Night Drive)', freq: 349.23, bg: 'from-[#D8F3DC] to-[#FFE5D9]' },
+      { id: 'pritam', name: 'Pritam', tag: 'Bollywood & Roadtrip', song: 'Ilahi (Travel Vibe)', freq: 392.00, bg: 'from-[#FFE5D9] to-[#E5DBFF]' },
+      { id: 'sunidhi', name: 'Sunidhi Chauhan', tag: 'High-Energy Vocals', song: 'Kamli (Power Beat)', freq: 440.00, bg: 'from-[#FFD7E2] to-[#FFF1C1]' },
+      { id: 'armaan', name: 'Armaan Malik', tag: 'Soft Indie Romance', song: 'Bol Do Na Zara (Calm)', freq: 277.18, bg: 'from-[#E5DBFF] to-[#FFE5D9]' }
+    ];
+
+    let singerIdx = 0;
+    let chatArtistId = 'arijit';
+    let user = JSON.parse(localStorage.getItem('muoo_user') || 'null');
+    let themeMode = localStorage.getItem('muoo_theme') || 'light';
+    let lyricScore = 0;
+
+    // Theme Mode
+    function setThemeMode(mode) {
+      themeMode = mode;
+      localStorage.setItem('muoo_theme', mode);
+      document.body.classList.toggle('dark-mode', mode === 'dark');
+      document.getElementById('btn-light').className = mode === 'light'
+        ? 'px-3.5 py-2 rounded-full text-xs font-semibold bg-[#2D242E] text-[#FDF8F5]'
+        : 'px-3.5 py-2 rounded-full text-xs font-semibold glass';
+      document.getElementById('btn-dark').className = mode === 'dark'
+        ? 'px-3.5 py-2 rounded-full text-xs font-semibold bg-[#F6F1FA] text-[#16121D]'
+        : 'px-3.5 py-2 rounded-full text-xs font-semibold glass';
+    }
+
+    // Instagram QR Modal for @nekoo_200
+    let qrGenerated = false;
+    function openQrModal() {
+      document.getElementById('qr-modal').classList.remove('hidden');
+      if (!qrGenerated && typeof QRCode !== 'undefined') {
+        qrGenerated = true;
+        new QRCode(document.getElementById('qrcode-box'), {
+          text: 'https://www.instagram.com/nekoo_200/',
+          width: 170,
+          height: 170,
+          colorDark: '#2D242E',
+          colorLight: '#FFFFFF'
+        });
+      }
+    }
+    function closeQrModal() {
+      document.getElementById('qr-modal').classList.add('hidden');
+    }
+
+    // Toast & Navigation
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 2500);
+    }
+
+    function switchTab(tab) {
+      ['home', 'community', 'avatar', 'games', 'login'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('nav-active', b.dataset.tab === tab));
+
+      if (tab === 'community') loadChat();
+      if (tab === 'games') {
+        setTimeout(() => {
+          initThreeIfNeeded();
+          resizeThree();
+        }, 40);
+        loadBoard();
+      }
+    }
+
+    // Audio
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicTimer = null;
+
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playNote(freq, dur = 0.25, vol = 0.045) {
+      try {
+        ensureAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch {}
+    }
+
+    function toggleMusic() {
+      musicPlaying = !musicPlaying;
+      clearInterval(musicTimer);
+      if (musicPlaying) {
+        const s = SINGERS[singerIdx];
+        const beat = () => playNote(s.freq * (Math.random() > 0.5 ? 1 : 1.25), 0.45, 0.045);
+        beat();
+        musicTimer = setInterval(beat, 650);
+      }
+      updateSongUI();
+    }
+
+    function selectSingerSong(i) {
+      singerIdx = i;
+      if (musicPlaying) {
+        clearInterval(musicTimer);
+        const s = SINGERS[singerIdx];
+        musicTimer = setInterval(() => playNote(s.freq * (Math.random() > 0.5 ? 1 : 1.25), 0.45, 0.045), 650);
+      }
+      updateSongUI();
+    }
+
+    function prevSingerSong() { selectSingerSong((singerIdx - 1 + SINGERS.length) % SINGERS.length); }
+    function nextSingerSong() { selectSingerSong((singerIdx + 1) % SINGERS.length); }
+
+    function updateSongUI() {
+      const s = SINGERS[singerIdx];
+      document.getElementById('hero-song').textContent = s.song;
+      document.getElementById('hero-singer').textContent = s.name;
+      document.getElementById('bar-song').textContent = s.song;
+      document.getElementById('bar-singer').textContent = `${s.name} • ${s.tag}`;
+      document.getElementById('hero-play-btn').textContent = musicPlaying ? 'Pause Preview ❚❚' : 'Play Song Preview ▶';
+      document.getElementById('bar-play-btn').textContent = musicPlaying ? 'Pause ❚❚' : 'Play ▶';
+    }
+
+    // Home Artists & Singers
+    function renderHomeContent() {
+      document.getElementById('spotlight-artists').innerHTML = SINGERS.slice(0, 4).map((s, i) => `
+        <button onclick="selectSingerSong(${i}); if(!musicPlaying) toggleMusic();" class="surface-card bg-white/85 rounded-2xl p-4 text-left border border-white hover:-translate-y-0.5 transition">
+          <div class="w-full h-2 rounded-full bg-gradient-to-r ${s.bg} mb-3"></div>
+          <p class="font-serif text-lg font-semibold">${s.name}</p>
+          <p class="text-xs muted-text text-[#6D6170]">${s.tag}</p>
+        </button>
+      `).join('');
+
+      document.getElementById('singers-grid').innerHTML = SINGERS.map((s, i) => `
+        <div class="glass rounded-3xl p-5 flex flex-col justify-between gap-4">
+          <div class="rounded-2xl p-4 bg-gradient-to-br ${s.bg} text-[#2D242E]">
+            <p class="text-xs font-semibold opacity-75">${s.tag}</p>
+            <h3 class="font-serif text-xl font-semibold mt-0.5">${s.name}</h3>
+            <p class="text-xs mt-2 font-medium">♪ ${s.song}</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="selectSingerSong(${i}); if(!musicPlaying) toggleMusic();" class="flex-1 py-2 rounded-full bg-[#2D242E] text-[#FDF8F5] text-xs font-semibold">Play</button>
+            <button onclick="openSingerChat('${s.id}')" class="flex-1 py-2 rounded-full glass text-xs font-semibold">Chat</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('chat-artist-select').innerHTML = SINGERS.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    }
+
+    function openSingerChat(id) {
+      chatArtistId = id;
+      document.getElementById('chat-artist-select').value = id;
+      switchTab('community');
+    }
+
+    // Community Chat
+    function switchChatArtist(id) {
+      chatArtistId = id;
+      loadChat();
+    }
+
+    async function loadChat() {
+      const s = SINGERS.find(x => x.id === chatArtistId);
+      document.getElementById('chat-room-title').textContent = `${s.name} Community`;
+      const box = document.getElementById('chat-list');
+      try {
+        const r = await fetch(`/api/messages/${chatArtistId}`);
+        const d = await r.json();
+        const msgs = d.messages || [];
+        box.innerHTML = msgs.map(m => `
+          <div class="surface-card bg-white/85 rounded-2xl p-4 border border-white flex items-start justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold">${m.user} <span class="text-xs font-normal muted-text text-[#6D6170]">• ${m.tag || 'Fan'}</span></p>
+              <p class="text-sm mt-1">${m.text}</p>
+            </div>
+            <button onclick="likeChat(${m.id})" class="px-3 py-1 rounded-full bg-[#FFD7E2] text-[#2D242E] text-xs font-semibold shrink-0">♥ ${m.likes}</button>
+          </div>
+        `).join('');
+        box.scrollTop = box.scrollHeight;
+      } catch {
+        box.innerHTML = `<p class="text-sm muted-text text-[#6D6170]">Run npm start to load saved community chat.</p>`;
+      }
+    }
+
+    async function postChat(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-msg-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const av = user?.avatar;
+      const tag = av ? `${av.base} • ${av.hair} • ${av.outfit}` : 'Muoo Fan';
+      try {
+        await fetch(`/api/messages/${chatArtistId}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ user: user?.name || 'Guest', text, tag })
+        });
+      } catch {}
+      input.value = '';
+      loadChat();
+    }
+
+    async function likeChat(id) {
+      try {
+        await fetch(`/api/messages/${chatArtistId}/${id}/like`, { method: 'POST' });
+        loadChat();
+      } catch {}
+    }
+
+    // Full-Body Avatar Studio
+    function renderAvatar() {
+      const base = document.getElementById('av-base').value;
+      const tone = document.getElementById('av-tone').value;
+      const hair = document.getElementById('av-hair').value;
+      const outfit = document.getElementById('av-outfit').value;
+      const makeup = document.getElementById('av-makeup').value;
+      const sticker = document.getElementById('av-sticker').value;
+
+      const tones = {
+        porcelain: { hex: '#F9DEC9', label: 'Porcelain Fair' },
+        'warm-ivory': { hex: '#F3C6A5', label: 'Warm Ivory' },
+        'warm-tan': { hex: '#E0A982', label: 'Warm Tan Tone' },
+        'honey-bronze': { hex: '#C68B59', label: 'Honey Bronze' },
+        caramel: { hex: '#9C6644', label: 'Rich Caramel' },
+        'deep-ebony': { hex: '#5C3A28', label: 'Deep Espresso Tone' }
+      };
+      const tObj = tones[tone] || tones['warm-tan'];
+      document.getElementById('svg-skin').setAttribute('fill', tObj.hex);
+      document.getElementById('svg-neck').setAttribute('fill', tObj.hex);
+      document.getElementById('svg-arm-l').setAttribute('stroke', tObj.hex);
+      document.getElementById('svg-arm-r').setAttribute('stroke', tObj.hex);
+
+      const hairs = {
+        espresso: { hex: '#3B2820', label: 'Espresso Brown' },
+        'jet-black': { hex: '#1A161D', label: 'Jet Black' },
+        'pastel-pink': { hex: '#FF8FA3', label: 'Pastel Rose Pink' },
+        'lavender-mist': { hex: '#B892FF', label: 'Lavender Mist' },
+        'copper-auburn': { hex: '#C8553D', label: 'Copper Auburn' },
+        'golden-blonde': { hex: '#E9C46A', label: 'Golden Blonde' },
+        'mint-teal': { hex: '#4EA8DE', label: 'Sky Teal' },
+        'cherry-red': { hex: '#A4133C', label: 'Cherry Wine' }
+      };
+      const hObj = hairs[hair] || hairs.espresso;
+      document.getElementById('svg-hair-top').setAttribute('fill', hObj.hex);
+      document.getElementById('svg-hair-back').setAttribute('fill', hObj.hex);
+      document.getElementById('svg-hair-back').style.display = base === 'boy' ? 'none' : 'block';
+
+      const outfits = {
+        'boy-jacket': { body: '#3D5A80', leg: '#1D3557', label: 'Cool Boy Jacket & Denim' },
+        'one-piece': { body: '#FF8FA3', leg: '#FFC2D1', label: 'Flared One-Piece Dress' },
+        cozy: { body: '#B8C0FF', leg: '#6D6875', label: 'Cozy Oversized Knit' },
+        traditional: { body: '#E07A5F', leg: '#F2CC8F', label: 'Indian Traditional Wear' },
+        foreigner: { body: '#8D99AE', leg: '#2B2D42', label: 'Foreigner Chic Trench' },
+        'street-hoodie': { body: '#9B5DE5', leg: '#2D242E', label: 'Oversized Street Hoodie' },
+        'boho-wrap': { body: '#43AA8B', leg: '#577590', label: 'Boho Wrap & Scarf' },
+        'stage-glam': { body: '#F15BB5', leg: '#2D242E', label: 'Concert Stage Glam' }
+      };
+      const oObj = outfits[outfit] || outfits['boy-jacket'];
+      document.getElementById('svg-outfit-body').setAttribute('fill', oObj.body);
+      document.getElementById('svg-leg-l').setAttribute('fill', oObj.leg);
+      document.getElementById('svg-leg-r').setAttribute('fill', oObj.leg);
+      document.getElementById('fb-outfit-label').textContent = oObj.label;
+
+      const makeups = {
+        'rosy-glow': { blush: '#FF758F', lip: '#C9184A', badge: '✨ Rosy Glow' },
+        'berry-lip': { blush: '#FF4D6D', lip: '#800F2F', badge: '💋 Berry Lip' },
+        'golden-shine': { blush: '#FFB703', lip: '#D97706', badge: '🌟 Golden Shimmer' },
+        'soft-plum': { blush: '#C77DFF', lip: '#7B2CBF', badge: '💜 Soft Plum' }
+      };
+      const mObj = makeups[makeup] || makeups['rosy-glow'];
+      document.getElementById('svg-blush-l').setAttribute('fill', mObj.blush);
+      document.getElementById('svg-blush-r').setAttribute('fill', mObj.blush);
+      document.getElementById('svg-lip').setAttribute('stroke', mObj.lip);
+      document.getElementById('fb-makeup-badge').textContent = mObj.badge;
+
+      const stickers = {
+        star: { color: '#FFD166', badge: '⭐ Star Sticker' },
+        heart: { color: '#FF4D6D', badge: '💖 Heart Sticker' },
+        note: { color: '#4CC9F0', badge: '🎵 Note Sticker' },
+        sparkle: { color: '#F72585', badge: '✨ Sparkle Sticker' },
+        none: { color: 'transparent', badge: 'No Sticker' }
+      };
+      const sObj = stickers[sticker] || stickers.star;
+      document.getElementById('fb-sticker-badge').textContent = sObj.badge;
+      document.getElementById('svg-sticker-group').style.display = sticker === 'none' ? 'none' : 'block';
+      document.getElementById('svg-sticker-dot').setAttribute('fill', sObj.color);
+
+      document.getElementById('fb-hair-label').textContent = `${hObj.label} • ${tObj.label}`;
+    }
+
+    async function saveAvatar() {
+      const avatar = {
+        base: document.getElementById('av-base').value,
+        tone: document.getElementById('av-tone').value,
+        hair: document.getElementById('av-hair').value,
+        outfit: document.getElementById('av-outfit').value,
+        makeup: document.getElementById('av-makeup').value,
+        sticker: document.getElementById('av-sticker').value
+      };
+      if (!user) user = { name: 'Guest', email: 'guest@muoo.in', avatar };
+      else user.avatar = avatar;
+      localStorage.setItem('muoo_user', JSON.stringify(user));
+
+      if (user.email && user.email !== 'guest@muoo.in') {
+        try {
+          await fetch('/api/avatar', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: user.email, avatar })
+          });
+        } catch {}
+      }
+      toast('Full-body avatar saved!');
+    }
+
+    // Login & Settings
+    async function submitLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('login-name-input').value.trim();
+      const email = document.getElementById('login-email-input').value.trim();
+      try {
+        const r = await fetch('/api/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email })
+        });
+        const d = await r.json();
+        user = { ...(user || {}), ...d.user };
+      } catch {
+        user = { ...(user || {}), name: name || email.split('@')[0], email };
+      }
+      localStorage.setItem('muoo_user', JSON.stringify(user));
+      document.getElementById('nav-login-btn').textContent = `${user.name} (Settings)`;
+      toast(`Saved for ${user.name}!`);
+      switchTab('home');
+    }
+
+    // GAME 1: 3D Slide Tempo Game
+    let threeReady = false;
+    let scene, camera, renderer, player3D, slides3D = [];
+    let slideSpeedMode = 'normal';
+    let tempoTimer = null;
+    let tempoRunning = false;
+    let clearedSlides = 0;
+    let jumpVel = 0;
+
+    function initThreeIfNeeded() {
+      if (threeReady || typeof THREE === 'undefined') return;
+      threeReady = true;
+      const canvas = document.getElementById('three-canvas');
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x1b1326);
+
+      const w = canvas.clientWidth || 600;
+      const h = canvas.clientHeight || 320;
+      camera = new THREE.PerspectiveCamera(55, w / h, 0.1, 100);
+      camera.position.set(0, 3.8, 8);
+      camera.lookAt(0, 1.2, -3);
+
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setSize(w, h);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+      const dir = new THREE.DirectionalLight(0xffd7e2, 0.9);
+      dir.position.set(3, 8, 5);
+      scene.add(dir);
+
+      const road = new THREE.Mesh(
+        new THREE.BoxGeometry(6.2, 0.25, 30),
+        new THREE.MeshStandardMaterial({ color: 0x38284e })
+      );
+      road.position.set(0, -0.15, -9);
+      scene.add(road);
+
+      player3D = new THREE.Group();
+      const torso = new THREE.Mesh(
+        new THREE.BoxGeometry(0.85, 1.3, 0.5),
+        new THREE.MeshStandardMaterial({ color: 0xffd7e2 })
+      );
+      torso.position.y = 0.8;
+      const head = new THREE.Mesh(
+        new THREE.SphereGeometry(0.42, 20, 20),
+        new THREE.MeshStandardMaterial({ color: 0xffe5d9 })
+      );
+      head.position.y = 1.92;
+      player3D.add(torso, head);
+      scene.add(player3D);
+
+      const lanes = [-1.7, 0, 1.7];
+      for (let i = 0; i < 5; i++) {
+        const slide = new THREE.Mesh(
+          new THREE.BoxGeometry(1.4, 1.05, 0.28),
+          new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0xff8fa3 : 0xb8c0ff })
+        );
+        slide.position.set(lanes[i % 3], 0.55, -8 - i * 6);
+        scene.add(slide);
+        slides3D.push(slide);
+      }
+
+      animate3D();
+    }
+
+    function resizeThree() {
+      if (!renderer || !camera) return;
+      const canvas = document.getElementById('three-canvas');
+      const w = canvas.clientWidth || 600;
+      const h = canvas.clientHeight || 320;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    window.addEventListener('resize', resizeThree);
+
+    function move3D(dx) {
+      if (!player3D) return;
+      player3D.position.x = Math.max(-2.1, Math.min(2.1, player3D.position.x + dx));
+    }
+
+    function jump3D() {
+      if (!player3D || player3D.position.y > 0.05) return;
+      jumpVel = 0.17;
+    }
+
+    window.addEventListener('keydown', e => {
+      if (document.getElementById('tab-games').classList.contains('hidden')) return;
+      if (e.key === 'ArrowLeft') move3D(-1.7);
+      if (e.key === 'ArrowRight') move3D(1.7);
+      if (e.key === 'ArrowUp' || e.key === ' ') {
+        e.preventDefault();
+        jump3D();
+      }
+    });
+
+    function setSlideSpeed(mode) {
+      slideSpeedMode = mode;
+      ['slow', 'normal', 'fast'].forEach(m => {
+        const btn = document.getElementById(`spd-${m}`);
+        btn.className = m === mode
+          ? 'px-4 py-2 rounded-full text-xs font-semibold bg-[#2D242E] text-[#FDF8F5]'
+          : 'px-4 py-2 rounded-full text-xs font-semibold glass';
+      });
+      const labels = {
+        slow: 'Beat: 0.65x Slow & Calm',
+        normal: 'Beat: 1.0x Normal',
+        fast: 'Beat: 1.65x Fast Rush'
+      };
+      document.getElementById('tempo-badge').textContent = labels[mode];
+      if (tempoRunning) restartTempoLoop();
+    }
+
+    function restartTempoLoop() {
+      clearInterval(tempoTimer);
+      const intervals = { slow: 760, normal: 450, fast: 220 };
+      const mults = { slow: 0.85, normal: 1.0, fast: 1.25 };
+      const base = SINGERS[singerIdx].freq;
+      let step = 0;
+      tempoTimer = setInterval(() => {
+        step += 1;
+        playNote(base * mults[slideSpeedMode] * (step % 2 === 0 ? 1 : 1.2), 0.18, 0.045);
+      }, intervals[slideSpeedMode]);
+    }
+
+    function toggle3DAudio() {
+      tempoRunning = !tempoRunning;
+      const btn = document.getElementById('btn-3d-audio');
+      if (tempoRunning) {
+        btn.textContent = 'Stop Dynamic Music ■';
+        restartTempoLoop();
+      } else {
+        clearInterval(tempoTimer);
+        btn.textContent = 'Start Dynamic Music ♪';
+      }
+    }
+
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      if (!renderer || document.getElementById('tab-games').classList.contains('hidden')) return;
+      const speeds = { slow: 0.07, normal: 0.15, fast: 0.30 };
+      const sp = speeds[slideSpeedMode] || 0.15;
+
+      if (player3D) {
+        player3D.position.y += jumpVel;
+        if (player3D.position.y > 0) jumpVel -= 0.0085;
+        else { player3D.position.y = 0; jumpVel = 0; }
+      }
+
+      const lanes = [-1.7, 0, 1.7];
+      slides3D.forEach(s => {
+        s.position.z += sp;
+        if (s.position.z > 6.5) {
+          s.position.z = -24;
+          s.position.x = lanes[Math.floor(Math.random() * lanes.length)];
+          clearedSlides += 1;
+          document.getElementById('runner-pts').textContent = `Slides Cleared: ${clearedSlides}`;
+        }
+      });
+
+      renderer.render(scene, camera);
+    }
+
+    // GAME 2: Artist Lyrics & Sound Clue Challenge
+    const CLUES = [
+      { type: 'Lyric Clue', clue: '"Tum hi ho, ab tum hi ho..." — Rainy romantic heartbreak classic.', answer: 'Arijit Singh', options: ['Arijit Singh', 'Armaan Malik', 'Pritam', 'Diljit Dosanjh'] },
+      { type: 'Lyric Clue', clue: '"Teri meri, meri teri prem kahani..." — Velvety duet melody.', answer: 'Shreya Ghoshal', options: ['Shreya Ghoshal', 'Dhvani Bhanushali', 'Sunidhi Chauhan', 'A.R. Rahman'] },
+      { type: 'Music Clue', clue: 'Spiritual sufi chorus & dreamy ambient layers with "Kun Faya Kun".', answer: 'A.R. Rahman', options: ['Arijit Singh', 'A.R. Rahman', 'Pritam', 'Sunidhi Chauhan'] },
+      { type: 'Lyric Clue', clue: '"Vaaste jaan bhi du..." — Breezy romantic pop song.', answer: 'Dhvani Bhanushali', options: ['Shreya Ghoshal', 'Dhvani Bhanushali', 'Armaan Malik', 'Diljit Dosanjh'] },
+      { type: 'Lyric Clue', clue: '"Ilahi mera jee aaye..." — Travel & road-trip anthem.', answer: 'Pritam', options: ['A.R. Rahman', 'Pritam', 'Diljit Dosanjh', 'Arijit Singh'] },
+      { type: 'Music Clue', clue: 'Upbeat Punjabi groove & viral hooks like "Lover".', answer: 'Diljit Dosanjh', options: ['Diljit Dosanjh', 'Sunidhi Chauhan', 'Armaan Malik', 'Dhvani Bhanushali'] },
+      { type: 'Music Clue', clue: 'High-octane power vocals & energetic dance tracks.', answer: 'Sunidhi Chauhan', options: ['Shreya Ghoshal', 'Dhvani Bhanushali', 'Sunidhi Chauhan', 'Arijit Singh'] },
+      { type: 'Lyric Clue', clue: '"Bol do na zara, dil mein jo hai chhupa..." — Soft romantic ballad.', answer: 'Armaan Malik', options: ['Armaan Malik', 'Arijit Singh', 'A.R. Rahman', 'Pritam'] }
+    ];
+    let currentClue = CLUES[0];
+
+    function randomLyricQuestion() {
+      currentClue = CLUES[Math.floor(Math.random() * CLUES.length)];
+      document.getElementById('clue-type-tag').textContent = currentClue.type;
+      document.getElementById('lyric-clue-text').textContent = currentClue.clue;
+      document.getElementById('lyric-result').textContent = '';
+      document.getElementById('lyric-choices').innerHTML = currentClue.options.map(opt => `
+        <button onclick="answerLyric('${opt}')" class="px-4 py-3 rounded-2xl glass text-xs sm:text-sm font-semibold text-left hover:opacity-90">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function playClueTone() {
+      const s = SINGERS.find(x => x.name === currentClue.answer) || SINGERS[0];
+      playNote(s.freq, 0.4, 0.05);
+      setTimeout(() => playNote(s.freq * 1.25, 0.45, 0.05), 220);
+    }
+
+    async function answerLyric(choice) {
+      const resEl = document.getElementById('lyric-result');
+      if (choice === currentClue.answer) {
+        lyricScore += 25;
+        document.getElementById('lyric-score').textContent = lyricScore;
+        resEl.textContent = `Correct! +25 points (${currentClue.answer})`;
+        resEl.className = 'text-sm font-bold text-emerald-600';
+        try {
+          await fetch('/api/game/score', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: user?.name || 'Guest', email: user?.email, points: 25, tribe: currentClue.answer })
+          });
+          loadBoard();
+        } catch {}
+      } else {
+        resEl.textContent = `Answer: ${currentClue.answer}`;
+        resEl.className = 'text-sm font-bold text-rose-500';
+      }
+    }
+
+    async function loadBoard() {
+      const el = document.getElementById('game-board');
+      try {
+        const r = await fetch('/api/game/leaderboard');
+        const d = await r.json();
+        el.innerHTML = (d.leaderboard || []).map((row, i) => `
+          <div class="surface-card bg-white/80 px-4 py-2.5 rounded-2xl border border-white flex items-center justify-between">
+            <span><strong>#${i + 1}</strong> ${row.name} <span class="text-xs muted-text text-[#6D6170]">(${row.tribe})</span></span>
+            <span class="font-bold">${row.score} pts</span>
+          </div>
+        `).join('');
+      } catch {
+        el.innerHTML = `<p class="text-xs muted-text text-[#6D6170]">Start server to view leaderboard.</p>`;
+      }
+    }
+
+    // Boot
+    setThemeMode(themeMode);
+    renderHomeContent();
+    if (user?.avatar) {
+      document.getElementById('av-base').value = user.avatar.base || 'girl';
+      document.getElementById('av-tone').value = user.avatar.tone || 'warm-tan';
+      document.getElementById('av-hair').value = user.avatar.hair || 'espresso';
+      document.getElementById('av-outfit').value = user.avatar.outfit || 'boy-jacket';
+      document.getElementById('av-makeup').value = user.avatar.makeup || 'rosy-glow';
+      document.getElementById('av-sticker').value = user.avatar.sticker || 'star';
+    }
+    if (user?.name) document.getElementById('nav-login-btn').textContent = `${user.name} (Settings)`;
+    renderAvatar();
+    updateSongUI();
+    randomLyricQuestion();
+    switchTab('home');
+  </script>
+</body>
+</html>
